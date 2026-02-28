@@ -1,0 +1,20 @@
+databases:
+  - name: bitespeed-db
+    plan: free
+    databaseName: bitespeed
+    user: bitespeed
+
+services:
+  - type: web
+    plan: free
+    name: bitespeed-identity
+    runtime: node
+    buildCommand: npm install && npx prisma generate && npm run build
+    startCommand: npx prisma migrate deploy && npm start
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: bitespeed-db
+          property: connectionString
+      - key: NODE_ENV
+        value: production
